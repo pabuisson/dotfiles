@@ -14,6 +14,9 @@
   recent  = "!r() { git for-each-ref --color=always --sort=-committerdate refs/heads/ --format='%(refname:short)|%(color:green)%(committerdate:relative)|%(color:magenta)%(authorname)%(color:reset)' | grep -vE '^(main|master|develop)\\|' | column --table --separator '|'; }; r"
   rrecent = "!r() { git for-each-ref --color=always --sort=-committerdate refs/remotes/ --format='%(refname:short)|%(color:green)%(committerdate:relative)|%(color:magenta)%(authorname)%(color:reset)' | grep -vE '^(main|master|develop)\\|' | column --table --separator '|'; }; r"
   pp = pull -p
+  # Short log
+  slg = lg -10
+  slgiso = lgiso -10
   sw = switch
   wt = worktree
 [user]
