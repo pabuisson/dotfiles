@@ -142,15 +142,27 @@ nnoremap <leader>xml :call XMLTree()<CR>
 " ==============================
 " === Yank current file path ===
 " ==============================
+" Path relative to the git repo root (works for untracked files too),
+" falls back to the path relative to cwd outside of a git repo
+function! s:RepoRelativePath()
+  let l:file = resolve(expand('%:p'))
+  let l:root = systemlist('git -C '.shellescape(expand('%:p:h')).' rev-parse --show-toplevel')
+  if v:shell_error || empty(l:root)
+    return expand('%:.')
+  endif
+  let l:root = resolve(l:root[0]).'/'
+  return l:file[len(l:root):]
+endfunction
+
 function! YankPath(mode)
   if a:mode == 'absolute'
     let @+ = expand("%:p")
   elseif a:mode == 'absolute_line'
     let @+ = expand("%:p").":".line(".")
   elseif a:mode == 'repo'
-    let @+ = systemlist("git ls-files --full-name ".expand("%:p"))[0]
+    let @+ = s:RepoRelativePath()
   elseif a:mode == 'repo_line'
-    let @+ = systemlist("git ls-files --full-name ".expand("%:p"))[0].":".line(".")
+    let @+ = s:RepoRelativePath().":".line(".")
   endif
   echo "Yanked: ".@+
 endfunction
