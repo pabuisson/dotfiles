@@ -4,7 +4,7 @@
 
 ```bash
 ln -s $HOME/.dotfiles/zshrc $HOME/.zshrc
-ln -s $HOME/.dotfiles/commonrc $HOME/.commonrc
+ln -s $HOME/.dotfiles/zprofile $HOME/.zprofile
 ln -s $HOME/.dotfiles/batrc $HOME/.config/bat/config
 ln -s $HOME/.dotfiles/gitconfig $HOME/.gitconfig
 ln -s $HOME/.dotfiles/psqlrc $HOME/.psqlrc

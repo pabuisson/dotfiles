@@ -18,6 +18,3 @@ else
     echo "$ brew install zoxide"
   fi
 fi
-
-# ASDF
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
