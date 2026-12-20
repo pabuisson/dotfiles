@@ -174,5 +174,7 @@ export MIX_OS_DEPS_COMPILE_PARTITION_COUNT=$(sysctl -n hw.ncpu | awk '{print int
 
 # ----- LAST MINUTE EVALS -----
 
+# Direnv
+eval "$(direnv hook zsh)"
 # Zoxide for quick jump
 eval "$(zoxide init zsh)"

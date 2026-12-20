@@ -8,10 +8,10 @@
 # <xbar.image></xbar.image>
 # <xbar.dependencies>ruby</xbar.dependencies>
 
-status = `/usr/local/bin/blueutil -p`.chomp
+status = `/opt/local/bin/blueutil -p`.chomp
 
 if status == '1'
-  puts '‧'
+  puts '⊙'
   puts '---'
   puts 'Bluetooth is enabled'
 else
