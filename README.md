@@ -17,7 +17,7 @@ For Neovim initialization: see installation guidelines on [vim-plug](https://git
 
 ## Dependencies
 
-- `z` for fast directory jump: https://github.com/rupa/z
+- `zoxide` for fast directory jump:https://github.com/ajeetdsouza/zoxide
 - `ripgrep` for fast search: https://github.com/BurntSushi/ripgrep
 - `asdf`, one version manager to rule them all: https://asdf-vm.com/
 - `espanso`, an open-source text-expander: https://espanso.org/

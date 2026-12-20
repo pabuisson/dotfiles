@@ -7,19 +7,16 @@ else
   echo "$ brew install ripgrep"
 fi
 
-# Z instead of FASD
-if [[ -e /usr/local/etc/profile.d/z.sh ]]
-then
-  source /usr/local/etc/profile.d/z.sh
-elif [[ -e /opt/homebrew/etc/profile.d/z.sh ]]
-then
-  source /opt/homebrew/etc/profile.d/z.sh
-elif [[ -r /usr/share/z/z.sh ]]
-then
-  source /usr/share/z/z.sh
+# Zoxide for fast-jump to directories
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh)"
 else
-  echo "You might need to install Z for quick-jump"
-  echo "$ brew install z"
+  echo "zoxide manquant (quick-jump) :"
+  if (( $+commands[port] )); then
+    echo "$ sudo port install zoxide"
+  else
+    echo "$ brew install zoxide"
+  fi
 fi
 
 # ASDF

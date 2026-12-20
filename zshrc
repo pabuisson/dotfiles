@@ -176,4 +176,7 @@ export KERL_BUILD_DOCS=yes
 # Elixir 1.19: optimize compilation. Should be set to half the number of CPU Cores
 export MIX_OS_DEPS_COMPILE_PARTITION_COUNT=$(sysctl -n hw.ncpu | awk '{print int($1/2)}')
 
+# ----- LAST MINUTE EVALS -----
 
+# Zoxide for quick jump
+eval "$(zoxide init zsh)"
