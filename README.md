@@ -12,9 +12,6 @@ ln -s $HOME/.dotfiles/nvim $HOME/.config/
 ln -s $HOME/.dotfiles/espanso.yml $HOME/Library/Application\ Support/espanso/match/own.yml
 ```
 
-For Neovim initialization: see installation guidelines on [vim-plug](https://github.com/junegunn/vim-plug) repo and then `:PlugInstall`.
-
-
 ## Dependencies
 
 - `zoxide` for fast directory jump:https://github.com/ajeetdsouza/zoxide
